@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RIQ AI — Analysis Terminal</title>
+<style>
+:root{--bg:#030914;--panel:rgba(5,15,30,.95);--line:#14588e;--blue:#16a9ff;--green:#22ee91;--red:#ff5268;--gold:#ffc94d;--muted:#9bb5d1;--white:#f3f8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 0%,#102c4c 0,#030914 58%);color:var(--white);font:15px/1.45 system-ui,Arial,sans-serif}
+header{padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #17466d;background:#030914;position:sticky;top:0;z-index:5}
+.brand{font-size:34px;font-weight:950;letter-spacing:2px;text-shadow:0 0 20px #168cff}.brand span{color:#80d9ff}.tagline{font-size:10px;letter-spacing:4px;color:#b8cee3}.demo{border:1px solid #1e8c62;background:#082b23;color:#74ffc0;border-radius:30px;padding:7px 13px;font-weight:800;font-size:12px}
+main{max-width:1250px;margin:auto;padding:16px;display:grid;grid-template-columns:.85fr 1.15fr;gap:15px}
+.art{min-height:780px;border:1px solid #14568a;border-radius:15px;overflow:hidden;background-image:linear-gradient(0deg,rgba(1,7,15,.93),rgba(1,7,15,.08) 60%),url('/static/robot-background.jpg');background-size:cover;background-position:center;position:relative}
+.artText{position:absolute;left:20px;bottom:22px;text-shadow:0 3px 14px #000}.artText h1{font-size:55px;font-style:italic;margin:0;line-height:1}.artText p{font-size:19px;font-weight:900;color:#32aaff;font-style:italic}
+.right{display:grid;gap:13px;align-content:start}.panel{background:var(--panel);border:1px solid #14588e;border-radius:15px;padding:16px;box-shadow:0 10px 30px #0007}h2{font-size:18px;margin:0 0 12px}.sub{color:var(--muted);font-size:12px}
+label{display:block;margin:10px 0 5px;color:#b8d1e9;font-size:13px}input,select{width:100%;padding:11px;border:1px solid #28577b;border-radius:9px;background:#061426;color:#f2f8ff;font:inherit}input[type=file]{font-size:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.uploadgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:0;border-radius:9px;padding:12px 16px;background:linear-gradient(90deg,#078ce8,#67d9ff);color:#03101d;font-weight:900;cursor:pointer}button:disabled{opacity:.5;cursor:wait}.secondary{background:#102c46;border:1px solid #28577b;color:#d8ebff}.actions{display:flex;gap:9px;margin-top:13px}
+.preview{min-height:95px;max-height:210px;overflow:hidden;border:1px dashed #28577b;border-radius:10px;background:#061426;display:grid;place-items:center;color:#809bb8;margin-top:8px}.preview img{max-width:100%;max-height:205px;object-fit:contain}
+.signal{border:1px solid #2373aa;border-radius:12px;padding:15px;background:linear-gradient(130deg,#061b2d,#071426)}.waiting{font-size:28px;font-weight:950;color:#8fb3d1}.signalGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.metric{background:#06101e;border:1px solid #234967;border-radius:10px;padding:10px;min-width:0}.metric small{display:block;color:#9eb5cc;font-size:11px}.metric b{display:block;font-size:clamp(15px,2.3vw,22px);overflow-wrap:anywhere;margin-top:4px}.sl b{color:var(--red)}.tp b{color:var(--green)}.rr{margin-top:9px;border:1px solid #9b762d;border-radius:8px;padding:8px;text-align:center;color:var(--gold);font-weight:900}
+.checks{display:grid;gap:7px}.check{padding:8px 10px;background:#071729;border:1px solid #183c5c;border-radius:8px;color:#c8d9eb;font-size:13px}.check strong{color:#e9f5ff}.notice{padding:10px;border-radius:9px;background:#2b210f;border:1px solid #725b2a;color:#f5d997;font-size:12px}.muted{color:var(--muted)}.confidence{font-weight:900;color:#80e7ff}.reason{margin-top:10px;font-size:13px;color:#c6d9ec;white-space:pre-wrap}
+footer{text-align:center;padding:15px;color:#7792ad;font-size:11px}
+@media(max-width:850px){main{grid-template-columns:1fr;padding:10px}.art{min-height:310px;background-position:center 35%}.uploadgrid{grid-template-columns:1fr}}
+@media(max-width:430px){.two{grid-template-columns:1fr}.signalGrid{gap:5px}.metric{padding:7px}.brand{font-size:28px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">♛ RIQ <span>AI</span></div><div class="tagline">TRADE SMARTER. WIN BIGGER.</div></div><div style="text-align:right"><div class="demo">● SIMULATION MODE</div><div class="sub" id="dailyCount" style="margin-top:6px">Simulated trades today: 0 / 3</div></div></header>
+<main>
+<section class="art"><div class="artText"><h1>RIQ AI</h1><p>DOMINATE THE MARKET</p><div class="sub">YOUR STRATEGY. YOUR RULES. YOUR AI.</div></div></section>
+<div class="right">
+<section class="panel">
+<h2>▣ Select market & upload charts</h2>
+<div class="sub">RIQ AI uses 4H for direction and 1H for entry confirmation. Upload both screenshots for a complete rulebook review.</div>
+<div class="two">
+<div><label for="market">Market / instrument</label><select id="market"><option>XAUUSD — Gold</option><option>GBPUSD</option><option>EURUSD</option><option>USDJPY</option><option>USOIL</option><option>NAS100</option><option>US30</option><option>Other / custom</option></select></div>
+<div><label for="custom">Custom market (if selected)</label><input id="custom" placeholder="e.g. EURGBP"></div>
+</div>
+<div class="uploadgrid">
+<div><label for="chart4h">4H screenshot (required)</label><input id="chart4h" type="file" accept="image/png,image/jpeg,image/webp"><div class="preview" id="preview4h">4H preview</div></div>
+<div><label for="chart1h">1H screenshot (required)</label><input id="chart1h" type="file" accept="image/png,image/jpeg,image/webp"><div class="preview" id="preview1h">1H preview</div></div>
+</div>
+<div class="actions"><button id="analyse" style="flex:1">✦ AI ANALYSIS</button><button class="secondary" id="clear">Clear</button></div>
+<div class="sub" id="status" style="margin-top:9px">Ready for chart screenshots. This service uses AI image review and may make mistakes.</div>
+</section>
+<section class="panel">
+<h2>▣ RIQ AI analysis result</h2>
+<div class="signal" id="signal" aria-live="polite">
+<div class="waiting">WAITING FOR CHARTS</div><div class="sub">Upload both timeframes and press AI ANALYSIS.</div>
+<div class="signalGrid"><div class="metric"><small>ENTRY PRICE</small><b>—</b></div><div class="metric sl"><small>STOP LOSS</small><b>—</b></div><div class="metric tp"><small>TAKE PROFIT</small><b>—</b></div></div><div class="rr">RISK : REWARD · 1 : 3 RULE</div>
+</div>
+</section>
+<section class="panel"><h2>☷ ICC rulebook checklist</h2><div class="checks">
+<div class="check">◌ <strong>4H market direction:</strong> BOS / CHOCH</div>
+<div class="check">◌ <strong>ICC indication:</strong> strong displacement + FVG</div>
+<div class="check">◌ <strong>ICC correction:</strong> 50%–38.2% + 1H FVG overlap</div>
+<div class="check">◌ <strong>Entry confirmation:</strong> closed engulfing candle + BOS</div>
+<div class="check">◌ <strong>Liquidity sweep:</strong> preferred, not required</div>
+<div class="check">◌ <strong>Stop:</strong> beyond confirmed 1H swing (2 candles each side)</div>
+<div class="check">◌ <strong>Target:</strong> 1:3, calculated from entry and stop</div>
+</div></section>
+<div class="notice"><strong>Simulation only:</strong> Results are educational chart interpretations, not reliable forecasts or instructions to place trades. Screenshot-only analysis can misread prices. Do not use these values for real-money trading. If a price or rule is unclear, RIQ AI should return NO TRADE.</div>
+</div></main>
+<footer>RIQ AI · AI-assisted chart review · Simulation only · No broker connection · No live order execution</footer>
+<script>
+const files={chart4h:null,chart1h:null};
+function bindPreview(id,previewId){document.getElementById(id).addEventListener('change',e=>{const f=e.target.files[0];files[id]=f||null;const p=document.getElementById(previewId);if(!f){p.textContent='Preview';return;}const u=URL.createObjectURL(f),im=document.createElement('img');im.src=u;im.onload=()=>URL.revokeObjectURL(u);im.alt='Chart screenshot preview';p.replaceChildren(im);});}
+bindPreview('chart4h','preview4h');bindPreview('chart1h','preview1h');
+const signal=document.getElementById('signal'),status=document.getElementById('status'),btn=document.getElementById('analyse');
+function safe(v){return (v===null||v===undefined||v==='')?'—':String(v)}
+function dayKey(){return "riq-sim-"+new Date().toISOString().slice(0,10)}
+function getDailyCount(){return Number(localStorage.getItem(dayKey())||0)}
+function updateDailyCount(){document.getElementById("dailyCount").textContent="Simulated trades today: "+getDailyCount()+" / 3"}
+updateDailyCount();
+function render(d){
+ const side=d.signal||'NO TRADE',color=side==='BUY'?'#22ee91':side==='SELL'?'#ff5268':'#ffc94d';
+ signal.innerHTML=`<div class="waiting" style="color:${color}">${safe(side)} ${side==='NO TRADE'?'':'SIGNAL'}</div>
+ <div class="sub">Evidence score: <span class="confidence">${safe(d.confidence_pct)}%</span> <span class="muted">(not a probability of winning)</span></div>
+ <div class="signalGrid"><div class="metric"><small>ENTRY PRICE</small><b>${safe(d.entry)}</b></div><div class="metric sl"><small>STOP LOSS</small><b>${safe(d.stop_loss)}</b></div><div class="metric tp"><small>TAKE PROFIT</small><b>${safe(d.take_profit)}</b></div></div>
+ <div class="rr">RISK : REWARD · ${safe(d.risk_reward||'1:3')}</div>
+ <div class="reason">${safe(d.summary)}\n\n${safe(d.checklist_text)}</div>${side!=="NO TRADE"?'<div class="actions"><button id="recordTrade" class="secondary" style="width:100%">＋ Record simulated trade</button></div>':""}`;
+ if(side!=="NO TRADE"){const r=document.getElementById("recordTrade");r.disabled=getDailyCount()>=3;r.textContent=r.disabled?"Daily simulation limit reached":"＋ Record simulated trade";r.addEventListener("click",()=>{if(getDailyCount()>=3)return;localStorage.setItem(dayKey(),String(getDailyCount()+1));updateDailyCount();r.disabled=getDailyCount()>=3;r.textContent=r.disabled?"Daily simulation limit reached":"Trade recorded in simulation";});}
+}
+btn.addEventListener('click',async()=>{
+ const f4=files.chart4h,f1=files.chart1h;
+ if(!f4||!f1){status.textContent='Please upload BOTH the 4H and 1H screenshots.';return;}
+ const market=document.getElementById('market').value.startsWith('Other')?document.getElementById('custom').value.trim():document.getElementById('market').value;
+ if(!market){status.textContent='Enter a market name.';return;}
+ const fd=new FormData();fd.append('market',market);fd.append('chart4h',f4);fd.append('chart1h',f1);
+ btn.disabled=true;btn.textContent='ANALYSING…';status.textContent='Sending both screenshots for rulebook review…';
+ signal.innerHTML='<div class="waiting">ANALYSING CHARTS…</div><div class="sub">Please wait. No signal is confirmed yet.</div>';
+ try{
+  const res=await fetch('/api/analyze',{method:'POST',body:fd});
+  const data=await res.json();
+  if(!res.ok)throw new Error(data.detail||'Analysis service error');
+  render(data);status.textContent='Analysis returned. Review the evidence carefully; this is simulation only.';
+ }catch(err){signal.innerHTML='<div class="waiting" style="color:#ffc94d">ANALYSIS UNAVAILABLE</div><div class="sub"></div>';signal.querySelector('.sub').textContent=err.message+' — Check that the secure server and AI service are configured.';status.textContent='No signal generated.';}
+ finally{btn.disabled=false;btn.textContent='✦ AI ANALYSIS';}
+});
+document.getElementById('clear').addEventListener('click',()=>{['chart4h','chart1h'].forEach(id=>{document.getElementById(id).value='';files[id]=null;});document.getElementById('preview4h').textContent='4H preview';document.getElementById('preview1h').textContent='1H preview';signal.innerHTML='<div class="waiting">WAITING FOR CHARTS</div><div class="sub">Upload both timeframes and press AI ANALYSIS.</div>';status.textContent='Ready for chart screenshots.';});
+</script>
+</body></html>
